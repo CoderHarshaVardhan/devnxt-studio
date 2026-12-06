@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import Stats from '../components/Stats';
 import Services from '../components/Services';
+import NewsPortalSection from '../components/newsPortal/NewsPortalSection';
 import WhyChooseUs from '../components/WhyChooseUs';
 import TechStack from '../components/TechStack';
 import Portfolio from '../components/Portfolio';
@@ -15,6 +16,7 @@ import './Home.css';
 function Home() {
   const [showModal, setShowModal] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const toggleModal = (e) => {
     if (e) e.preventDefault();
@@ -27,6 +29,16 @@ function Home() {
   };
 
   useEffect(() => {
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      setScrollProgress(progress);
+    };
+
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
     // Smooth scroll for anchor links
     const handleClick = (e) => {
       const href = e.currentTarget.getAttribute('href');
@@ -47,43 +59,43 @@ function Home() {
       anchor.addEventListener('click', handleClick);
     });
 
-    // Intersection Observer for fade-in animations
+    // Intersection Observer for staggered reveal animations
     const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px',
+      threshold: 0.08,
+      rootMargin: '0px 0px -40px 0px',
     };
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
+          entry.target.classList.add('reveal-visible');
+          observer.unobserve(entry.target);
         }
       });
     }, observerOptions);
 
-    // Observe all animated elements
-    const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in');
-    animatedElements.forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(30px)';
-      el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+    const revealTargets = document.querySelectorAll(
+      '.section-header, .stat-card-premium, .service-card-premium, .advantage-card-premium, .project-card-premium, .process-step-premium, .cta-content'
+    );
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal-item');
+      el.style.transitionDelay = `${(idx % 4) * 70}ms`;
       observer.observe(el);
     });
 
     // Cleanup
     return () => {
+      window.removeEventListener('scroll', updateScrollProgress);
       anchors.forEach(anchor => {
         anchor.removeEventListener('click', handleClick);
       });
-      animatedElements.forEach(el => {
-        observer.unobserve(el);
-      });
+      observer.disconnect();
     };
   }, []);
 
   return (
     <div className="app-layout-container">
+      <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
       {/* Decorative ambient blurred glow blobs */}
       <div className="glow-blob blob-1"></div>
       <div className="glow-blob blob-2"></div>
@@ -98,9 +110,10 @@ function Home() {
       <Hero toggleModal={toggleModal} />
       <Stats />
       <Services />
+      <NewsPortalSection />
       <WhyChooseUs />
       <TechStack />
-      <Portfolio />
+      <Portfolio toggleModal={toggleModal} />
       <Process />
       <Cta toggleModal={toggleModal} />
       <Footer toggleModal={toggleModal} />
