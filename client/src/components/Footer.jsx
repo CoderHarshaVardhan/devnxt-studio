@@ -1,7 +1,11 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Linkedin, Github, Twitter, Instagram } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Github, Twitter, Instagram, ArrowUp } from 'lucide-react';
 
 function Footer({ toggleModal }) {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <footer className="footer">
       <div className="container">
@@ -36,6 +40,7 @@ function Footer({ toggleModal }) {
             <h4>Services</h4>
             <div className="footer-links">
               <a href="#services">Web Development</a>
+              <a href="#news-portal">News Portal CMS</a>
               <a href="#services">Mobile Apps</a>
               <a href="#services">UI/UX Design</a>
               <a href="#services">Cloud Solutions</a>
@@ -44,14 +49,18 @@ function Footer({ toggleModal }) {
 
           <div className="footer-section footer-contact">
             <h4>Get in Touch</h4>
-            <p><Mail size={16} className="footer-icon" /> poojithap410@gmail.com</p>
-            <p><Phone size={16} className="footer-icon" /> +91 8367422982 </p>
+            <p><Mail size={16} className="footer-icon" /> narojuharsha2004@gmail.com</p>
+            <p><Phone size={16} className="footer-icon" /> +91 8179808340 </p>
             <p><MapPin size={16} className="footer-icon" /> Hyderabad, Telangana</p>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p>&copy; 2026 DevNxt Studio. All rights reserved.</p>
+          <button type="button" onClick={scrollToTop} className="back-to-top-btn" aria-label="Back to top">
+            <span>Back to top</span>
+            <ArrowUp size={14} />
+          </button>
         </div>
       </div>
     </footer>

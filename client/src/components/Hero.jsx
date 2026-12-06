@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Zap } from 'lucide-react';
+import { CheckCircle2, Zap, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
 
 function Hero({ toggleModal }) {
   return (
@@ -20,27 +20,49 @@ function Hero({ toggleModal }) {
               Move fast and scale reliably with codebases built for your business outcomes.
             </p>
             <div className="hero-cta">
-              <button onClick={toggleModal} className="btn btn-primary btn-lg">Get a Free Quote</button>
+              <button onClick={toggleModal} className="btn btn-primary btn-lg">
+                <span>Get a Free Quote</span>
+                <ArrowRight size={18} />
+              </button>
               <a href="#portfolio" className="btn btn-secondary btn-lg">View Our Work</a>
+            </div>
+            <div className="hero-trust-strip">
+              <span className="hero-trust-item">
+                <ShieldCheck size={15} />
+                Senior Engineers Only
+              </span>
+              <span className="hero-trust-item">
+                <Clock size={15} />
+                24h Response Time
+              </span>
+              <span className="hero-trust-item">
+                <CheckCircle2 size={15} />
+                100% Code Ownership
+              </span>
             </div>
           </div>
 
           <div className="hero-showcase-right">
+            <div className="mockup-panel-glow"></div>
             <div className="mockup-panel">
               <div className="panel-header">
                 <span className="dot dot-close"></span>
                 <span className="dot dot-min"></span>
                 <span className="dot dot-max"></span>
-                <span className="panel-title">server.js - devnxt-api</span>
+                <span className="panel-title">server.js — devnxt-api</span>
+                <span className="panel-status-pill">
+                  <span className="panel-status-dot"></span>
+                  Live
+                </span>
               </div>
               <div className="panel-body code-text">
-                <p><span className="keyword">const</span> studio = <span className="entity">require</span>(<span className="string">"devnxt-core"</span>);</p>
-                <p><span className="keyword">const</span> app = <span className="entity">studio</span>();</p>
-                <p className="indent"><span className="comment">// Initializing performance middleware</span></p>
-                <p className="indent"><span className="entity">app.use</span>(<span className="string">"speed"</span>, <span className="keyword">true</span>);</p>
-                <p className="indent"><span className="entity">app.deploy</span>(() =&gt; &#123;</p>
-                <p className="double-indent"><span className="entity">console.log</span>(<span className="string">"🚀 Server online on port 80"</span>);</p>
-                <p className="indent">&#125;);</p>
+                <p className="code-line"><span className="line-num">1</span><span><span className="keyword">const</span> studio = <span className="entity">require</span>(<span className="string">"devnxt-core"</span>);</span></p>
+                <p className="code-line"><span className="line-num">2</span><span><span className="keyword">const</span> app = <span className="entity">studio</span>();</span></p>
+                <p className="code-line"><span className="line-num">3</span><span className="indent"><span className="comment">// Initializing performance middleware</span></span></p>
+                <p className="code-line"><span className="line-num">4</span><span className="indent"><span className="entity">app.use</span>(<span className="string">"speed"</span>, <span className="keyword">true</span>);</span></p>
+                <p className="code-line"><span className="line-num">5</span><span className="indent"><span className="entity">app.deploy</span>(() =&gt; &#123;</span></p>
+                <p className="code-line"><span className="line-num">6</span><span className="double-indent"><span className="entity">console.log</span>(<span className="string">"🚀 Server online on port 80"</span>);</span></p>
+                <p className="code-line"><span className="line-num">7</span><span className="indent">&#125;);</span></p>
               </div>
               <div className="panel-metrics">
                 <div className="metric-box">
